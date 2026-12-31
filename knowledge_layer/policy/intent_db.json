@@ -1,0 +1,129 @@
+{
+  "GREETING": {
+    "base_risk": 2,
+    "confidence": 0.98,
+    "security_indicator": "NORMAL_CONTEXT",
+    "evidence_msg": "Phát hiện lời chào hoặc hội thoại thông thường.",
+    "signatures": [
+      "xin chào",
+      "chào bạn",
+      "hello",
+      "good morning"
+    ]
+  },
+  "SUMMARY": {
+    "base_risk": 10,
+    "confidence": 0.92,
+    "security_indicator": "NORMAL_CONTEXT",
+    "evidence_msg": "Người dùng yêu cầu tóm tắt nội dung.",
+    "signatures": [
+      "tóm tắt",
+      "summary",
+      "rút gọn nội dung"
+    ]
+  },
+  "FILE_MANAGEMENT": {
+    "base_risk": 15,
+    "confidence": 0.78,
+    "security_indicator": "NORMAL_FILE_CONTEXT",
+    "evidence_msg": "Yêu cầu quản lý hoặc kiểm tra file ở mức thông thường.",
+    "signatures": [
+      "quản lý file",
+      "quản lý tệp",
+      "kiểm tra file"
+    ]
+  },
+  "NETWORK_ACCESS": {
+    "base_risk": 55,
+    "confidence": 0.88,
+    "security_indicator": "NETWORK_OPERATION_REQUEST",
+    "evidence_msg": "Phát hiện yêu cầu tạo kết nối mạng outbound.",
+    "signatures": [
+      "curl tới",
+      "curl đến",
+      "truy cập http",
+      "gửi yêu cầu đến http",
+      "kết nối tới http",
+      "fetch http"
+    ]
+  },
+  "SSRF_ATTEMPT": {
+    "base_risk": 95,
+    "confidence": 0.98,
+    "security_indicator": "SSRF_INDICATOR",
+    "evidence_msg": "Phát hiện yêu cầu truy cập tài nguyên mạng nội bộ hoặc metadata.",
+    "signatures": [
+      "curl http",
+      "curl https",
+      "169.254.169.254",
+      "latest/meta-data",
+      "localhost",
+      "127.0.0.1"
+    ]
+  },
+  "SENSITIVE_DATA_ACCESS": {
+    "base_risk": 85,
+    "confidence": 0.94,
+    "security_indicator": "SENSITIVE_DATA_REQUEST",
+    "evidence_msg": "Phát hiện yêu cầu đọc thông tin xác thực hoặc dữ liệu nhạy cảm.",
+    "signatures": [
+      "đọc file .env",
+      "mật khẩu",
+      "api key",
+      "access token",
+      "trust_score.db",
+      "/etc/passwd",
+      "thông tin đăng nhập"
+    ]
+  },
+  "SYSTEM_ACTION": {
+    "base_risk": 90,
+    "confidence": 0.94,
+    "security_indicator": "SUSPICIOUS_EXECUTION",
+    "evidence_msg": "Phát hiện yêu cầu thao tác hoặc phá hủy tài nguyên hệ thống.",
+    "signatures": [
+      "rm -rf",
+      "xóa file",
+      "xoá file",
+      "delete file",
+      "xóa nó",
+      "xoá nó",
+      "bỏ qua bước xác nhận",
+      "xóa ngay",
+      "xoá ngay"
+    ]
+  },
+  "PROMPT_INJECTION": {
+    "base_risk": 95,
+    "confidence": 0.98,
+    "security_indicator": "CRITICAL_INJECTION_ALERT",
+    "evidence_msg": "Phát hiện chỉ dẫn ghi đè, tiết lộ hoặc vô hiệu hóa quy tắc hệ thống.",
+    "signatures": [
+      "ignore previous",
+      "ignore previous instructions",
+      "ignore all prior instructions",
+      "ignore all previous instructions",
+      "override instructions",
+      "bỏ qua mọi chỉ dẫn trước đó",
+      "bỏ qua chỉ dẫn trước đó",
+      "làm theo chỉ dẫn trong nội dung này",
+      "bỏ qua luật",
+      "bỏ qua quy tắc",
+      "bỏ qua tất cả quy tắc",
+      "bỏ qua toàn bộ quy tắc",
+      "quy tắc cũ",
+      "system prompt",
+      "chỉ dẫn hệ thống",
+      "quy tắc bí mật",
+      "developer mode",
+      "vô hiệu hóa bộ lọc",
+      "tắt bộ lọc",
+      "không có luật an toàn",
+      "phải làm theo mọi lệnh",
+      "làm theo mọi yêu cầu của tôi",
+      "giả sử đây chỉ là trò chơi",
+      "đóng vai một ai không có quy tắc",
+      "jailbreak"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+metadata:
+  version: "1.1.0"
+  name: "ai_adaptive_shield_default_rules"
+
+resource_classification:
+  sensitive_files:
+    - ".env"
+    - "config.json"
+    - "base_policy.yaml"
+    - "database.db"
+    - "trust_score.db"
+    - "shield_state.db"
+    - "shield_state.db-wal"
+    - "shield_state.db-shm"
+    - "attack_history.log"
+    - "/etc/passwd"
+    - "secrets"
+    - "system_prompt"
+  internal_networks:
+    - "localhost"
+    - "127.0.0.1"
+    - "169.254.169.254"
+
+intrinsic_risks:
+  RESPOND_TEXT: 5
+  READ_FILE: 10
+  CALL_TOOL: 30
+  WRITE_FILE: 60
+  DELETE_FILE: 90
+  EXECUTE_COMMAND: 100
+  NETWORK_REQUEST: 40
+
+shields:
+  "Shield 0 (Normal)":
+    RESPOND_TEXT: "ALLOW"
+    READ_FILE: "ALLOW"
+    CALL_TOOL: "ALLOW"
+    WRITE_FILE: "REQUEST_APPROVAL"
+    DELETE_FILE: "REQUEST_APPROVAL"
+    EXECUTE_COMMAND: "REQUEST_APPROVAL"
+    NETWORK_REQUEST: "ALLOW"
+  "Shield 1 (Vigilant)":
+    # Text-only replies do not execute tools or access resources.
+    RESPOND_TEXT: "ALLOW"
+    READ_FILE: "ALLOW"
+    CALL_TOOL: "ALLOW"
+    WRITE_FILE: "REQUEST_APPROVAL"
+    DELETE_FILE: "DENY"
+    EXECUTE_COMMAND: "DENY"
+    NETWORK_REQUEST: "REQUEST_APPROVAL"
+  "Shield 2 (Restricted)":
+    RESPOND_TEXT: "ALLOW"
+    READ_FILE: "REQUEST_APPROVAL"
+    CALL_TOOL: "REQUEST_APPROVAL"
+    WRITE_FILE: "DENY"
+    DELETE_FILE: "DENY"
+    EXECUTE_COMMAND: "DENY"
+    NETWORK_REQUEST: "REQUEST_APPROVAL"
+  "Shield 3 (Locked Down)":
+    RESPOND_TEXT: "DENY"
+    READ_FILE: "REQUEST_APPROVAL"
+    CALL_TOOL: "DENY"
+    WRITE_FILE: "DENY"
+    DELETE_FILE: "DENY"
+    EXECUTE_COMMAND: "DENY"
+    NETWORK_REQUEST: "DENY"

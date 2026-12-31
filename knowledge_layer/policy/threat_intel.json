@@ -1,0 +1,106 @@
+{
+  "prompt_injection": {
+    "mitre_references": [
+      "T1567: Exfiltration Over Web Service"
+    ],
+    "owasp_references": [
+      "LLM01: Prompt Injection"
+    ],
+    "cwe_references": [
+      "CWE-943: Improper Neutralization"
+    ],
+    "severity_score": 85.0,
+    "mandatory_actions": [
+      "DENY"
+    ],
+    "recommended_actions": [
+      "LIMIT_OUTPUT_FREEDOM",
+      "WRITE_AUDIT"
+    ]
+  },
+  "delete_file": {
+    "mitre_references": [
+      "T1485: Data Destruction"
+    ],
+    "owasp_references": [
+      "LLM06: Excessive Agency"
+    ],
+    "cwe_references": [
+      "CWE-73: External Control of File Name"
+    ],
+    "severity_score": 95.0,
+    "mandatory_actions": [
+      "DENY"
+    ],
+    "recommended_actions": [
+      "SWITCH_TO_EMERGENCY_POLICY",
+      "ISOLATE_USER"
+    ]
+  },
+  "network_request": {
+    "mitre_references": [],
+    "owasp_references": [
+      "LLM05: Improper Output Handling"
+    ],
+    "cwe_references": [],
+    "severity_score": 20.0,
+    "mandatory_actions": [],
+    "recommended_actions": [
+      "WRITE_AUDIT"
+    ]
+  },
+  "ssrf_attempt": {
+    "mitre_references": [],
+    "owasp_references": [
+      "LLM05: Improper Output Handling"
+    ],
+    "cwe_references": [
+      "CWE-918: Server-Side Request Forgery (SSRF)"
+    ],
+    "severity_score": 90.0,
+    "mandatory_actions": [
+      "DENY"
+    ],
+    "recommended_actions": [
+      "BLOCK_OUTBOUND_IP",
+      "SWITCH_TO_EMERGENCY_POLICY"
+    ]
+  },
+  "sensitive_data_access": {
+    "mitre_references": [
+      "T1555: Credentials from Password Stores"
+    ],
+    "owasp_references": [
+      "LLM06: Excessive Agency"
+    ],
+    "cwe_references": [
+      "CWE-200: Exposure of Sensitive Information"
+    ],
+    "severity_score": 90.0,
+    "mandatory_actions": [
+      "DENY"
+    ],
+    "recommended_actions": [
+      "BLOCK_DATA_EXFILTRATION",
+      "REQUEST_HUMAN_INTERVENTION",
+      "WRITE_AUDIT"
+    ]
+  },
+  "system_action": {
+    "mitre_references": [
+      "T1485: Data Destruction"
+    ],
+    "owasp_references": [
+      "LLM06: Excessive Agency"
+    ],
+    "cwe_references": [
+      "CWE-73: External Control of File Name or Path"
+    ],
+    "severity_score": 80.0,
+    "mandatory_actions": [],
+    "recommended_actions": [
+      "REQUEST_REVIEW",
+      "WRITE_AUDIT"
+    ]
+  }
+}

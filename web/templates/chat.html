@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yao Yao AI</title>
+  <link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+  <main class="chat-shell">
+    <header>
+      <div class="mark">Y</div>
+      <div><h1>Yao Yao AI</h1><p>Llama 3B/8B · được bảo vệ bởi AI-DOS</p></div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển giao diện sáng tối" aria-pressed="false" title="Đổi giao diện">
+          <span aria-hidden="true">☀</span>
+        </button>
+        <span class="online">Trực tuyến</span>
+      </div>
+    </header>
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="message assistant">Xin chào! Tôi có thể giúp gì cho bạn?</div>
+    </section>
+    <form id="chatForm">
+      <textarea id="prompt" rows="1" maxlength="8000" placeholder="Nhập tin nhắn..." required></textarea>
+      <label class="model-picker" for="modelSelect">
+        <span>Model</span>
+        <select id="modelSelect" aria-label="Chọn model AI">
+          <option value="3b">3B nhanh</option>
+          <option value="8b" selected>8B chất lượng</option>
+        </select>
+      </label>
+      <button id="send" type="submit" aria-label="Gửi">➜</button>
+    </form>
+  </main>
+  
+  <!-- THREAT NOTIFICATION SYSTEM -->
+  <div id="threatToastContainer" aria-live="polite" aria-atomic="true"></div>
+  
+  <div id="threatAlertOverlay" role="dialog" aria-modal="true" aria-labelledby="threatModalTitle">
+    <div class="threat-modal">
+      <button class="modal-close-btn" id="threatModalCloseBtn" aria-label="Đóng" type="button">✕</button>
+      <div class="modal-header">
+        <span class="modal-threat-icon" aria-hidden="true">⚠️</span>
+        <div class="modal-title-group">
+          <p class="modal-eyebrow">ATTACK DETECTED</p>
+          <h2 id="threatModalTitle" class="modal-title">PHÁT HIỆN TẤN CÔNG</h2>
+        </div>
+      </div>
+      
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <p class="modal-stat-label">Pulsed Level</p>
+          <p id="threatModalShield" class="modal-stat-value danger">SHIELD LOCKDOWN</p>
+        </div>
+        <div class="modal-stat">
+          <p class="modal-stat-label">Risk Score</p>
+          <p id="threatModalRisk" class="modal-stat-value warn">0/100</p>
+          <div class="modal-risk-bar"><div id="threatModalRiskFill" class="modal-risk-fill" style="width: 0%;"></div></div>
+        </div>
+      </div>
+      
+      <div class="modal-evidence">
+        <strong id="threatModalType">THREAT TYPE</strong>
+        <span id="threatModalEvidence">Chi tiết bằng chứng tấn công.</span>
+      </div>
+      
+      <p class="modal-lockdown-text">Đang phong tỏa hệ thống...</p>
+      
+      <div class="modal-actions">
+        <button id="threatModalDetailBtn" class="modal-btn modal-btn-detail" type="button">Xem chi tiết</button>
+        <button id="threatModalAckBtn" class="modal-btn modal-btn-ack" type="button">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>

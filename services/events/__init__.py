@@ -1,0 +1,1 @@
+"""Structured security-event ingress."""

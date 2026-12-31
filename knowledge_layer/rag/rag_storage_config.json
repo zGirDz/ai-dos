@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "target_raw_bytes": 4294967296,
+  "allowed_extensions": [
+    ".txt",
+    ".md",
+    ".html",
+    ".htm",
+    ".json",
+    ".jsonl",
+    ".csv",
+    ".pdf",
+    ".docx"
+  ],
+  "max_single_file_bytes": 536870912,
+  "chunking": {
+    "max_chars": 2800,
+    "overlap_chars": 280,
+    "minimum_chars": 120
+  },
+  "embedding": {
+    "model": "embeddinggemma",
+    "endpoint": "http://127.0.0.1:11434/api/embed",
+    "batch_size": 16,
+    "timeout_seconds": 120,
+    "max_retries": 3
+  },
+  "qdrant": {
+    "endpoint": "http://127.0.0.1:6333",
+    "collection_prefix": "ai_dos_rag",
+    "upload_batch_size": 128,
+    "query_limit": 5,
+    "score_threshold": 0.25
+  },
+  "hash_algorithm": "sha256",
+  "content_is_stored_in_manifest": false
+}

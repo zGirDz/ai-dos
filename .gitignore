@@ -1,0 +1,64 @@
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+admin.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node / Frontend ---
+node_modules/
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+*.log.*
+logs/
+
+# --- Runtime State, Databases, Vector Storage & Model Weights ---
+secure_storage/*.db
+secure_storage/*.db-*
+secure_storage/*.sqlite
+secure_storage/*.sqlite3
+secure_storage/*.log
+secure_storage/*.log.*
+secure_storage/file_integrity_baseline.json
+!secure_storage/.gitkeep
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.bin
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Large local RAG corpus, datasets, and vector storage are machine-local
+rag_data/
+qdrant_storage/
+data/
+datasets/
