@@ -60,7 +60,7 @@ class RuntimeHealthMonitor:
         self._last_status: Dict[str, bool] = {}
         self._active_incident_ids: Dict[str, str] = {}
         self._lock = threading.RLock()
-        # BUG-06 fix: theo dõi kết quả thực của check_once(); thread alive != probe đang đúng
+        # Track actual check_once() outcome independently of thread liveness.
         self._last_check_ok: bool = False
 
     @staticmethod
@@ -230,7 +230,7 @@ class RuntimeHealthMonitor:
             raise RuntimeError(
                 "Runtime health audit failed; system locked down."
             )
-        # BUG-06 fix: đánh dấu probe thành công chỉ khi toàn bộ publish OK
+        # Mark probe healthy only after full audit publication succeeds.
         self._last_check_ok = True
         return result
 
@@ -337,7 +337,7 @@ class RuntimeHealthMonitor:
             try:
                 self.check_once()
             except Exception:
-                # BUG-06 fix: đánh dấu probe thất bại kể cả khi thread vẫn alive
+                # Mark probe unhealthy even if the background thread stays alive.
                 self._last_check_ok = False
                 self.shield_manager.force_lockdown(
                     "RUNTIME_HEALTH_MONITOR_FAILURE"
@@ -351,7 +351,7 @@ class RuntimeHealthMonitor:
 
     def health_check(self) -> bool:
         thread = self._thread
-        # BUG-06 fix: cần cả thread alive VÀ probe gần nhất thành công
+        # Require both an active thread and a passing latest probe.
         return bool(
             thread is not None
             and thread.is_alive()

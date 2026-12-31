@@ -235,7 +235,7 @@ class QdrantRAGIndex:
         self.corpus_id = load_or_create_corpus_identity(self.root)
         self.database_path = self.root / "normalized" / "approved_chunks.db"
         if not self.database_path.is_file():
-            raise QdrantError("Embedding database is missing; complete Steps 4 and 5 first.")
+            raise QdrantError("Embedding database is missing; run guarded ingestion and embedding first.")
         config = load_storage_config()
         embedding_config = config["embedding"]
         qdrant_config = config["qdrant"]

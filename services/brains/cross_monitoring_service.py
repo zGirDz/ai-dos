@@ -9,8 +9,7 @@ class CrossMonitoringService:
     def __init__(self, event_bus, max_incidents: int = 200, chain_ttl_seconds: float = 1800.0):
         self.event_bus = event_bus
         self.max_incidents = max(20, int(max_incidents))
-        # BUG-07 fix: TTL cho mỗi chain — sau khi hết TTL, chain cũ bị reset
-        # để alert lần tấn công thứ 2 vẫn được emit đúng cách.
+        # Expire stale incident chains after TTL so repeated attacks still emit alerts.
         self.chain_ttl_seconds = max(60.0, float(chain_ttl_seconds))
         self.incident_chains: Dict[str, Dict[str, Any]] = {}
         self.incident_order: Deque[str] = deque()
@@ -99,8 +98,7 @@ class CrossMonitoringService:
         if incident_key in self.incident_chains:
             chain = self.incident_chains[incident_key]
             last_updated = chain.get("updated_at", 0)
-            # BUG-07 fix: nếu chain cũ quá TTL, coi đây là incident mới —
-            # xóa alerts cũ để các alert lần tấn công sau được emit đúng cách.
+            # Reset expired chains so subsequent alerts are not suppressed.
             if now - float(last_updated) > self.chain_ttl_seconds:
                 self.emitted_alerts = {
                     item for item in self.emitted_alerts
@@ -293,9 +291,9 @@ class CrossMonitoringService:
             self.emitted_alerts.add(alert_key)
 
         print(
-            f"🚨 [CROSS MONITORING] Alert [{alert_type}] | Severity [{severity}]"
+            f"[CrossMonitoring] Alert [{alert_type}] | Severity [{severity}]"
         )
-        print(f"   ↳ Evidence: {evidence}")
+        print(f"  Evidence: {evidence}")
 
         metadata = {
             "event_id": f"cross_{time.time_ns()}",

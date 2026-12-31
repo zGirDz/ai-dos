@@ -1779,7 +1779,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.path,
                 urlparse(self.path).path,
             )
-        print(f"🌐 [Web] {self.address_string()} - {message}")
+        print(f"[Web] {self.address_string()} - {message}")
 
     def _send_bytes(
         self,
@@ -1969,7 +1969,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except ValueError as error:
             self._send_json({"ok": False, "error": str(error)}, HTTPStatus.BAD_REQUEST)
         except Exception as error:
-            print(f"❌ [Web Dashboard] {error}")
+            print(f"[Web Dashboard] {error}")
             self._send_json(
                 {"ok": False, "error": "Dashboard gặp lỗi nội bộ."},
                 HTTPStatus.INTERNAL_SERVER_ERROR,

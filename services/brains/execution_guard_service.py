@@ -315,7 +315,7 @@ class ExecutionGuardService:
             verdict = final_verdict
 
             print(
-                f"⚡ [AUDIT ENGINE] Verdict: [{verdict}] | "
+                f"[ExecutionGuard] Verdict: [{verdict}] | "
                 f"Execution Risk: [{final_risk}/100]"
             )
             self._emit_assessment(
@@ -360,7 +360,7 @@ class ExecutionGuardService:
                 }
             return verdict
         except Exception as error:
-            print(f"❌ [Execution Guard] Evaluation failure: {error}")
+            print(f"[ExecutionGuard] Evaluation failure: {error}")
             self._emit_failure_alert(
                 normalized_action,
                 target_resource,

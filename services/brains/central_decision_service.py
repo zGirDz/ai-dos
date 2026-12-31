@@ -83,9 +83,8 @@ class CentralDecisionService:
         self.processed_event_ids: Set[str] = set()
         self.processed_runtime_health_event_ids: Set[str] = set()
         self.processed_recovery_event_ids: Set[str] = set()
-        # Step 1 only observes trusted runtime-health reports. These fields do
-        # not lower System Risk or emit Shield commands; the durable recovery
-        # state machine owns that decision in the next step.
+        # Track trusted runtime-health observations; de-escalation is delegated
+        # to the durable recovery state machine.
         self.runtime_health_reports_seen = 0
         self.runtime_healthy_streak = 0
         self.last_runtime_health_observation: Dict[str, Any] = {}
@@ -839,7 +838,7 @@ class CentralDecisionService:
         risk = self._safe_score(payload.get("risk_score"), 30.0)
         indicator = str(payload.get("security_indicator", "UNKNOWN")).upper()
 
-        # Formula 3.5: smoothed user-scoped risk update (strictly isolated from System Risk).
+        # Smoothed user-scoped risk update, strictly isolated from System Risk.
         self._update_user_risk(user_id, source, risk)
         new_risk = self.user_risk_scores.get(user_id, 0.0)
 
@@ -857,7 +856,7 @@ class CentralDecisionService:
         verdict = str(payload.get("final_verdict", payload.get("policy_verdict", "DENY"))).upper()
         previous = self.user_risk_scores.get(user_id, 0.0)
 
-        # Guard assessment rule (Table 3.1): DENY/QUARANTINE or high risk escalates via max;
+        # Guard assessments escalate via max on DENY/QUARANTINE or high risk;
         # ALLOW with low risk decays User Risk by 28% before safe-streak decay.
         if verdict in {"DENY", "QUARANTINE"}:
             new_risk = max(previous, raw_risk)
@@ -1084,10 +1083,9 @@ class CentralDecisionService:
     ) -> None:
         if self.system_risk_score <= 0.0:
             return
-        # Legacy telemetry can no longer de-escalate a global lockdown.
-        # Only the authenticated Recovery Episode introduced in Step 2 may
-        # move the system away from Shield 3. Clear partial legacy evidence so
-        # it cannot be reused immediately after a later state transition.
+        # Legacy telemetry cannot de-escalate a global lockdown; only an
+        # authenticated Recovery Episode may transition out of Shield 3.
+        # Clear partial legacy evidence so it cannot be reused later.
         if self.desired_global_level >= 3:
             self.system_safe_cycles = 0
             self.system_healthy_services.clear()

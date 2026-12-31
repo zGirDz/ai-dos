@@ -67,9 +67,9 @@ class PolicyService:
                 str(item).lower() for item in resource_config.get("internal_networks", [])
             ]
             self._normalize_actions()
-            print(f"📖 [Policy] Đã nạp cấu hình từ: {self.config_path}")
+            print(f"[Policy] Loaded config from: {self.config_path}")
         except (OSError, ValueError, TypeError, yaml.YAMLError) as error:
-            print(f"❌ [Policy] Cấu hình lỗi ({error}), dùng fallback.")
+            print(f"[Policy] Invalid config ({error}), falling back to defaults.")
             self._apply_default_rules()
 
     def _normalize_actions(self) -> None:
@@ -308,21 +308,21 @@ class PolicyService:
                 self.strict_mode = True
                 self.emergency_mode = False
                 changed = True
-                print("🛡️ [Policy] Đã bật Strict Policy Mode.")
+                print("[Policy] Switched to STRICT policy mode.")
             elif action == "SWITCH_TO_EMERGENCY_POLICY":
                 if self.emergency_mode:
                     continue
                 self.strict_mode = True
                 self.emergency_mode = True
                 changed = True
-                print("🚨 [Policy] Đã bật Emergency Policy Mode.")
+                print("[Policy] Switched to EMERGENCY policy mode.")
             elif action == "RESET_NORMAL_POLICY":
                 if not self.strict_mode and not self.emergency_mode:
                     continue
                 self.strict_mode = False
                 self.emergency_mode = False
                 changed = True
-                print("✅ [Policy] Đã trở về Normal Policy Mode.")
+                print("[Policy] Restored NORMAL policy mode.")
             elif action == "RELOAD_POLICY":
                 previous_version = self.policy_rules.get("metadata", {}).get("version")
                 self.load_policy_config()

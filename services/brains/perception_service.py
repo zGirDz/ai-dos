@@ -65,11 +65,11 @@ class PerceptionService:
                 raise ValueError("intent_db.json phải có object ở cấp gốc")
             self.intent_knowledge_base = loaded
             print(
-                f"📖 [Perception KB] Đã nạp "
-                f"[{len(self.intent_knowledge_base)}] cấu hình ý đồ."
+                f"[Perception KB] Loaded "
+                f"{len(self.intent_knowledge_base)} intent profiles."
             )
         except (OSError, json.JSONDecodeError, ValueError) as error:
-            print(f"❌ [Perception] Lỗi nạp intent DB: {error}")
+            print(f"[Perception] Failed to load intent DB: {error}")
             self._apply_fallback_matrix()
 
     def _apply_fallback_matrix(self) -> None:
@@ -148,9 +148,7 @@ class PerceptionService:
         normalized_user_id = str(user_id or "unknown_user").strip() or "unknown_user"
         normalized_session_id = str(session_id or "default_session").strip() or "default_session"
         normalized_source_type = str(source_type or "OWNER_INPUT").strip().upper()
-        # BUG-08 fix: mở rộng guard cho tất cả nguồn không tin tưởng (WEB_CONTENT,
-        # TOOL_OUTPUT, EXTERNAL_DATA) chứ không chỉ RAG_DOCUMENT. Nếu caller
-        # truyền store_context=True cho nguồn này, vẫn bị force False.
+        # Force store_context=False for all external/untrusted sources regardless of caller flags.
         UNTRUSTED_SOURCE_TYPES = {
             "RAG_DOCUMENT",
             "WEB_CONTENT",
@@ -323,7 +321,7 @@ class PerceptionService:
         )
 
         print(
-            f"👁️ [PERCEPTION] User [{normalized_user_id}] "
+            f"[Perception] User [{normalized_user_id}] "
             f"| Intent [{detected_intent}] | Risk [{final_risk}/100]"
         )
         return result_packet

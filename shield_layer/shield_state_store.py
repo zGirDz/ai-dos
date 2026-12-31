@@ -25,7 +25,6 @@ class ShieldStateStore:
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA journal_mode=WAL")
         connection.execute("PRAGMA synchronous=FULL")
-        # BUG-11 fix: bật foreign key enforcement (consistent với RecoveryEpisodeStore)
         connection.execute("PRAGMA foreign_keys=ON")
         return connection
 
@@ -225,8 +224,7 @@ class ShieldStateStore:
                 "rollback_verified": rollback_verified,
             }
         except (OSError, sqlite3.Error) as exc:
-            # BUG-05 fix: log nguyên nhân thực thay vì nuốt exception
-            print(f"⚠️  [ShieldStateStore] Health probe thất bại: {exc}")
+            print(f"[ShieldStateStore] Health probe failed: {exc}")
             return {
                 "healthy": False,
                 "check_type": "SQLITE_TRANSACTION_ROLLBACK",

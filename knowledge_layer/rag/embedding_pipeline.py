@@ -291,7 +291,7 @@ class BatchEmbeddingPipeline:
         self.batch_size = max(1, min(int(batch_size or config["batch_size"]), 256))
         database_path = self.root / "normalized" / "approved_chunks.db"
         if not database_path.is_file():
-            raise EmbeddingError("Approved chunk database is missing; complete Step 4 first.")
+            raise EmbeddingError("Approved chunk database is missing; run guarded ingestion first.")
         self.store = EmbeddingStore(database_path)
 
     def run(self, max_chunks: int = 0) -> EmbeddingStats:

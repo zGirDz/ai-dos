@@ -369,8 +369,7 @@ class RecoveryEpisodeStore:
                 result.update(
                     {"accepted": False, "reason": "DUPLICATE_TRANSITION"}
                 )
-                # BUG-03 fix: rollback thay vì commit — BEGIN IMMEDIATE đã mở
-                # transaction; commit() sẽ đẩy bất kỳ operation ngoài ý muốn nào.
+                # Roll back the BEGIN IMMEDIATE probe transaction instead of committing.
                 connection.rollback()
                 return result
             if episode["status"] != "FAILED":
@@ -471,9 +470,9 @@ class RecoveryEpisodeStore:
             )
             if not healthy:
                 if str(episode["status"]) in {"AWAITING_OWNER", "READY_FOR_RESTRICTED"}:
-                    # BUG-09: log rõ để operator biết phải tích lũy lại từ đầu
+                    # Log health regression so operators know staged progress was reset.
                     print(
-                        f"⚠️  [RECOVERY] Health regression từ [{episode['status']}]. "
+                        f"[Recovery] Health regression from [{episode['status']}]. "
                         f"Tất cả tiến độ restricted/integrity bị hủy. "
                         f"Hệ thống cần tích lũy lại "
                         f"{self.required_healthy_evidence} health reports từ đầu."

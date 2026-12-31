@@ -26,11 +26,11 @@ class ThreatIntelKnowledgeBase:
                 if isinstance(value, dict)
             }
             print(
-                f"📖 [Threat Intel KB] Nạp "
-                f"[{len(self.cyber_threat_feeds)}] hồ sơ tình báo."
+                f"[Threat Intel KB] Loaded "
+                f"{len(self.cyber_threat_feeds)} threat profiles."
             )
         except (OSError, json.JSONDecodeError, ValueError) as error:
-            print(f"❌ [Threat Intel KB] Lỗi nạp feed ({error}), dùng fallback.")
+            print(f"[Threat Intel KB] Failed to load feed ({error}), using fallback.")
             self._fallback_feeds()
 
     def _fallback_feeds(self) -> None:

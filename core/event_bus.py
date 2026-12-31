@@ -121,8 +121,7 @@ class EventBus:
     def _delivery_key(
         event: Dict, source_service: str, event_type: str
     ) -> tuple:
-        # BUG-01 fix: không dùng id(event) vì deepcopy thay đổi id.
-        # Dùng event_id (string) làm key — đã đảm bảo unique bởi time_ns + token_hex.
+        # Key by event_id rather than object id() because deepcopy creates a new dict.
         metadata = event.get("metadata", {}) if isinstance(event, dict) else {}
         return (
             str(metadata.get("event_id", "")),

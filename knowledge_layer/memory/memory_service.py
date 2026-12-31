@@ -858,6 +858,6 @@ class MemoryService:
                     (user_id,),
                 ).fetchone()[0]
                 connection.commit()
-            print(f"💾 [Memory] Incident [{incident_id}] → Trust [{new_score}/100]")
+            print(f"[Memory] Incident [{incident_id}] -> Trust [{new_score}/100]")
         except sqlite3.Error as error:
-            print(f"❌ [Memory DB] Lỗi cập nhật Trust: {error}")
+            print(f"[Memory DB] Error updating trust: {error}")

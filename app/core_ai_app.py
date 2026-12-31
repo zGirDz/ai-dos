@@ -54,7 +54,7 @@ class CoreAiApp:
         self.last_network_targets: Dict[Tuple[str, str], str] = {}
         # Compatibility alias for older callers that clear this attribute.
         self.last_targets: Dict[Tuple[str, str], str] = {}
-        print("🤖 [Core AI App] Action planner is ready.")
+        print("[Core AI App] Action planner is ready.")
 
     @staticmethod
     def _normalize(value: Any) -> str:

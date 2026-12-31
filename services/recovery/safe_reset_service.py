@@ -33,8 +33,8 @@ class SafeResetService:
                 "Emergency reset reason must contain at least 12 characters."
             )
         active = self.recovery_episode_store.get_active_episode()
-        # BUG-12 fix: dùng recovery_episode_store (durable state) làm source of truth
-        # thay vì desired_global_level (in-memory, có thể stale sau restart).
+        # Use the durable recovery_episode_store as source of truth rather than
+        # in-memory desired_global_level, which may be stale across restarts.
         active_status = str((active or {}).get("status", ""))
         is_active_recovery = (
             active is not None

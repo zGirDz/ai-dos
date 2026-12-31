@@ -99,9 +99,9 @@ class NetworkGuardService:
     def _parse_noncanonical_ipv4(hostname: str) -> Optional[ipaddress.IPv4Address]:
         """Parse legacy inet_aton forms without accepting them as public hosts.
 
-        BUG-02 fix: thêm range validation cho từng octet và clamp integer
-        vào [0, 0xFFFFFFFF] để tránh SSRF bypass qua octal/hex malformed input.
-        Nếu bất kỳ phần nào không hợp lệ → return None (không escape sang DNS).
+        Validates each octet range and clamps 32-bit integers to [0, 0xFFFFFFFF]
+        to prevent SSRF bypass via malformed octal/hex literals. Returns None if
+        any part is invalid.
         """
         value = hostname.lower()
         try:
@@ -506,7 +506,7 @@ class NetworkGuardService:
             verdict = final_verdict
 
             print(
-                f"🌐 [NETWORK GUARD] Host [{hostname}] | "
+                f"[NetworkGuard] Host [{hostname}] | "
                 f"Category [{target_analysis.get('network_category')}] | "
                 f"Verdict [{verdict}] | Risk [{final_risk}/100]"
             )
@@ -546,7 +546,7 @@ class NetworkGuardService:
                 }
             return verdict
         except Exception as error:
-            print(f"❌ [Network Guard] Lỗi kiểm soát mạng: {error}")
+            print(f"[NetworkGuard] Inspection error: {error}")
             self._emit_failure(
                 hostname, user_id, str(error), session_id, correlation_id
             )
